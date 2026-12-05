@@ -1,0 +1,68 @@
+/* Rideau d'ouverture dessiné en temps réel sur un canvas. */
+.cinematic {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow: hidden;
+  background: #030611;
+  opacity: 1;
+  transition: opacity 850ms ease;
+}
+
+.cinematic.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinematic.is-gone {
+  display: none;
+}
+
+.cinematic__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic__skip,
+.cinematic__music {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding: 0.65rem 1rem;
+  border: 1px solid rgb(215 232 255 / 28%);
+  border-radius: 999px;
+  color: #e8f4ff;
+  background: rgb(10 19 43 / 42%);
+  font: 500 0.78rem/1 "DM Sans", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+
+.cinematic__music {
+  right: auto;
+  left: max(1.25rem, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cinematic__music.is-playing {
+  border-color: rgb(158 219 255 / 70%);
+  color: #bceaff;
+}
+
+.cinematic__skip:hover,
+.cinematic__skip:focus-visible,
+.cinematic__music:hover,
+.cinematic__music:focus-visible {
+  border-color: rgb(215 232 255 / 75%);
+  background: rgb(30 55 105 / 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic {
+    display: none;
+  }
+}

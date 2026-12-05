@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08122f">
+  <title>Espace confidentiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cinematic.css') }}">
+</head>
+<body class="inner-page">
+  <!-- Chaque page possède sa propre clé de lecture cinématique par session. -->
+  <div class="cinematic" data-cinematic-page="admin" aria-label="Animation d'ouverture">
+    <canvas class="cinematic__canvas"></canvas>
+    <button class="cinematic__skip" type="button">Passer</button>
+  </div>
+  <main class="admin-shell">
+    <section class="login-card" id="admin-login">
+      <p class="eyebrow">Accès confidentiel</p>
+      <h1>Bonsoir, <span>admin.</span></h1>
+      <p>Entre ton code pour découvrir les petits mots.</p>
+      <form id="admin-login-form">
+        <label class="sr-only" for="admin-code">Code d'administration</label>
+        <input id="admin-code" type="password" autocomplete="current-password" placeholder="Code d'accès" required>
+        <button class="button button--gold" type="submit">Ouvrir l'espace <span aria-hidden="true">→</span></button>
+        <p class="form-feedback" id="login-feedback" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="admin-dashboard is-hidden" id="admin-dashboard">
+      <header class="dashboard-header">
+        <div><p class="eyebrow">Ton espace confidentiel</p><h1>Les belles attentions</h1></div>
+        <button class="button button--glass" id="admin-logout" type="button">Déconnexion</button>
+      </header>
+      <section class="dashboard-section">
+        <div class="section-heading"><div><p class="eyebrow">Le courrier du cœur</p><h2>Bilan des visiteurs</h2></div><span class="visitor-count" id="visitor-count">0 visiteurs</span></div>
+        <div class="visitor-list" id="visitor-list" aria-live="polite"></div>
+      </section>
+      <section class="dashboard-section">
+        <div class="section-heading"><div><p class="eyebrow">Une surprise en plus</p><h2>Ajouter du contenu</h2></div></div>
+        <form class="content-form" id="content-form">
+          <label for="content-kind">Type de contenu</label>
+          <select id="content-kind" name="type">
+            <option value="texte">Texte</option><option value="chanson">Chanson MP3</option><option value="video">Vidéo MP4</option>
+          </select>
+          <label for="content-title">Titre</label>
+          <input id="content-title" name="titre" maxlength="160" placeholder="Un titre tout doux" required>
+          <div id="content-text-field">
+            <label for="content-text">Ton texte</label>
+            <textarea id="content-text" name="texte" rows="8" maxlength="50000" placeholder="Écris autant que tu le souhaites…"></textarea>
+          </div>
+          <div class="is-hidden" id="content-file-field">
+            <label for="content-file">Choisir un fichier</label>
+            <input id="content-file" name="fichier" type="file">
+            <small class="field-help" id="file-help"></small>
+          </div>
+          <button class="button button--gold" type="submit">Enregistrer le contenu <span aria-hidden="true">✦</span></button>
+          <p class="form-feedback" id="content-feedback" role="status"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/cinematic.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

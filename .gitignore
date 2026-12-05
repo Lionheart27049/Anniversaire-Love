@@ -1,0 +1,10 @@
+# Secrets, environnements locaux et fichiers personnels restent hors Git.
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Les médias de static/assets sont servis par le site et doivent donc être
+# présents dans le dépôt déployé. Utilise un dépôt GitHub privé si nécessaire.

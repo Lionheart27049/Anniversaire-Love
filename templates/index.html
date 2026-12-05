@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08122f">
+  <title>Un anniversaire en bleu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=static_media_version) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cinematic.css', v=static_media_version) }}">
+</head>
+<body class="home-page">
+  <!-- Le rideau cinématique est dessiné en direct, sans fichier vidéo. -->
+  <div class="cinematic" data-cinematic-page="accueil" aria-label="Animation d'ouverture">
+    <canvas class="cinematic__canvas"></canvas>
+    {% if has_music %}
+    <button class="cinematic__music" type="button" data-audio-toggle aria-label="Activer la musique">
+      <span aria-hidden="true">♫</span><span data-music-label>Activer la musique</span>
+    </button>
+    {% endif %}
+    <button class="cinematic__skip" type="button">Passer</button>
+  </div>
+
+  <main>
+    <!-- L'écran d'accueil reste seul visible avant la saisie du prénom. -->
+    <section class="welcome-screen" id="welcome-screen">
+      <div class="welcome-glow" aria-hidden="true"></div>
+      <div class="welcome-content">
+        <p class="eyebrow">Une soirée rien que pour elle</p>
+        <h1>Bienvenue dans<br><span>son univers bleu</span></h1>
+        <p class="welcome-copy">Avant d'entrer, dis-moi comment tu t'appelles.</p>
+        <form id="visitor-form" class="welcome-form">
+          <label class="sr-only" for="visitor-name">Ton prénom</label>
+          <input id="visitor-name" name="nom" maxlength="80" autocomplete="given-name" placeholder="Ton prénom" required>
+          <button class="button button--light" type="submit">Entrer <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      {% if has_music %}
+      <audio id="ambient-audio" loop preload="none">
+        <source src="{{ url_for('static', filename='assets/musique.mp3', v=static_media_version) }}" type="audio/mpeg">
+      </audio>
+      <button class="audio-toggle" type="button" aria-label="Lire la musique d'ambiance" data-audio-toggle>
+        <span class="audio-toggle__icon" aria-hidden="true">♫</span><span class="audio-toggle__label" data-music-label>Activer la musique</span>
+      </button>
+      {% endif %}
+    </section>
+
+    <!-- La séquence vidéo ne s'affiche qu'après le prénom et si une vidéo existe. -->
+    <section class="intro-screen is-hidden" id="intro-screen" aria-label="Vidéo d'introduction">
+      {% if intro_video %}
+      <video id="intro-video-backdrop" class="intro-video-backdrop" playsinline muted loop preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="{{ intro_video }}">
+      </video>
+      <video id="intro-video" class="intro-video-foreground" playsinline controls preload="auto" muted aria-label="Vidéo d'introduction avec son">
+        <source src="{{ intro_video }}">
+      </video>
+      {% endif %}
+      <div class="intro-shade"></div>
+      {% if intro_video %}
+      <div class="intro-controls">
+        <p class="intro-feedback" id="intro-feedback" role="status" aria-live="polite"></p>
+        <button class="button button--glass" id="intro-audio-toggle" type="button" aria-label="Activer le son de la vidéo">
+          Activer le son
+        </button>
+      </div>
+      {% endif %}
+      <button class="button button--glass intro-skip" id="intro-skip" type="button">Passer la vidéo</button>
+    </section>
+
+    <!-- Les deux bandes s'animent à l'entrée et se superposent sur petit écran. -->
+    <section class="memory-screen is-hidden" id="memory-screen">
+      <div class="portrait-panel">
+        <div class="portrait-frame">
+          <img src="{{ url_for('static', filename='assets/photo.jpg') }}" alt="Portrait de Pécresse" onerror="this.closest('.portrait-panel').classList.add('portrait-panel--empty'); this.remove();">
+          <div class="portrait-placeholder"><span>Une place<br>pour son portrait</span><small>Ajoute ta photo dans static/assets/photo.jpg</small></div>
+        </div>
+      </div>
+      <div class="message-panel">
+        <div class="message-stars" aria-hidden="true"></div>
+        <div class="message-card">
+          <p class="eyebrow">Une belle attention</p>
+          <h2>Salut <span id="visitor-greeting">toi</span>.</h2>
+          <p class="message-intro">Je suppose que tu es là pour l'anniversaire de Pécresse. Et oui, c'est bientôt ! Laisse un mot pour elle et je me charge du reste.</p>
+          <form id="message-form" class="message-form">
+            <label for="visitor-message">Ton petit mot</label>
+            <textarea id="visitor-message" name="mot" rows="4" maxlength="5000" placeholder="Un mot doux, un souvenir, un vœu…" required></textarea>
+            <label class="photo-upload" for="visitor-photo">
+              <span class="photo-upload__icon" aria-hidden="true">＋</span>
+              <span><strong>Ajouter une photo</strong><small>Facultatif · JPG, PNG ou WebP · 8 Mo max.</small></span>
+            </label>
+            <input id="visitor-photo" class="sr-only" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+            <div class="photo-preview is-hidden" id="photo-preview-wrap">
+              <img id="photo-preview" alt="Aperçu de la photo">
+              <button type="button" id="remove-photo" aria-label="Retirer la photo">×</button>
+            </div>
+            <button class="button button--gold" type="submit">Envoyer mon mot <span aria-hidden="true">✦</span></button>
+            <p class="form-feedback" id="message-feedback" role="status"></p>
+          </form>
+          <div class="thank-you is-hidden" id="thank-you" role="status">
+            <span class="thank-you__sparkle" aria-hidden="true">✧</span>
+            <h3>Merci pour ton attention !</h3>
+            <p>Ton mot est bien arrivé jusqu'à moi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    /* Les données d'affichage sont échappées par Jinja avant leur insertion. */
+    window.SITE_CONFIG = { introVideo: {{ intro_video|tojson }} };
+  </script>
+  <script src="{{ url_for('static', filename='js/cinematic.js', v=static_media_version) }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js', v=static_media_version) }}" defer></script>
+</body>
+</html>

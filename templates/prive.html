@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08122f">
+  <title>Notre petit monde bleu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=static_media_version) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cinematic.css', v=static_media_version) }}">
+</head>
+<body class="private-page">
+  <!-- L'animation précède la page, les données restent protégées par l'API. -->
+  <div class="cinematic" data-cinematic-page="prive" aria-label="Animation d'ouverture">
+    <canvas class="cinematic__canvas"></canvas>
+    {% if has_music %}
+    <button class="cinematic__music" type="button" data-audio-toggle aria-label="Activer la musique">
+      <span aria-hidden="true">♫</span><span data-music-label>Activer la musique</span>
+    </button>
+    {% endif %}
+    <button class="cinematic__skip" type="button">Passer</button>
+  </div>
+  <main class="private-shell">
+    {% if has_music %}
+    <audio id="ambient-audio" loop preload="none">
+      <source src="{{ url_for('static', filename='assets/musique.mp3', v=static_media_version) }}" type="audio/mpeg">
+    </audio>
+    {% endif %}
+    {% if intro_video %}
+    <section class="intro-screen is-hidden" id="intro-screen" aria-label="Vidéo d'introduction">
+      <video id="intro-video-backdrop" class="intro-video-backdrop" playsinline muted loop preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="{{ intro_video }}">
+      </video>
+      <video id="intro-video" class="intro-video-foreground" playsinline controls preload="auto" muted aria-label="Vidéo d'introduction avec son">
+        <source src="{{ intro_video }}">
+      </video>
+      <div class="intro-shade"></div>
+      <div class="intro-controls">
+        <p class="intro-feedback" id="intro-feedback" role="status" aria-live="polite"></p>
+        <button class="button button--glass" id="intro-audio-toggle" type="button" aria-label="Activer le son de la vidéo">
+          Activer le son
+        </button>
+      </div>
+      <button class="button button--glass intro-skip" id="intro-skip" type="button">Passer la vidéo</button>
+    </section>
+    {% endif %}
+    <section class="date-gate{% if intro_video %} is-hidden{% endif %}" id="date-gate">
+      <p class="eyebrow">Un petit secret à nous</p>
+      <h1>La date de <span>notre histoire</span></h1>
+      <p>Rappelle-toi le jour où tout a commencé…</p>
+      <form id="date-form">
+        <label class="sr-only" for="couple-date">Date de mise en couple au format jour, mois, année</label>
+        <input id="couple-date" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="JJ/MM/AA ou JJ/MM/AAAA" required>
+        <button class="button button--gold" type="submit">Entrer dans nos souvenirs <span aria-hidden="true">♡</span></button>
+        <p class="form-feedback" id="date-feedback" role="alert"></p>
+      </form>
+    </section>
+    <section class="love-story is-hidden" id="love-story">
+      <header class="story-heading"><p class="eyebrow">Rien qu'à nous</p><h1>Notre petit monde <span>bleu</span></h1><p>Chaque mot garde un peu de lumière.</p></header>
+      <div class="story-content" id="story-content"></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/cinematic.js', v=static_media_version) }}" defer></script>
+  <script src="{{ url_for('static', filename='js/prive.js', v=static_media_version) }}" defer></script>
+</body>
+</html>
